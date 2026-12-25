@@ -1,10 +1,26 @@
-# Source code:
-def add(a, b):
-    result = a + b
-    return result
-num1 = 10
-num2 = 20
-Sum = add(num1, num2)
-print("First Number: ", num1)
-print("Second Number: ", num2)
-print("Sum: ", Sum)
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://example.com"
+
+response = requests.get(url)
+
+soup = BeautifulSoup(
+    response.text,
+    "html.parser"
+)
+
+print("Website Title:")
+print(soup.title.text)
+
+print("Website Headings:")
+
+for heading in soup.find_all("h1"):
+    print(heading.text)
+
+print("Website Links:")
+
+for link in soup.find_all("a"):
+    print(link.get("href"))
+
+print("Web Scraping Completed")
